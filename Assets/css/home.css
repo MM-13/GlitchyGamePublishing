@@ -401,6 +401,30 @@ main > section:not(:first-child)::before { position: absolute; top: 0; right: ma
 .game-cta { text-align: center; }
 .game-cta p { max-width: 560px; margin: 0 auto 26px; color: var(--muted); }
 
+/* Homepage: services, working-together steps, case study, about photo */
+.placeholder { color: var(--yellow); outline: 1px dashed rgba(255,245,0,.45); outline-offset: 2px; }
+.about-photo { display: block; width: min(220px, 60%); aspect-ratio: 1; margin-top: 30px; object-fit: cover; border: 1px solid rgba(0,246,255,.6); box-shadow: 0 0 18px rgba(0,246,255,.3); }
+.about-photo.is-placeholder { display: grid; place-items: center; border: 1px dashed rgba(255,245,0,.6); box-shadow: none; color: var(--yellow); font-family: "Orbitron", sans-serif; font-size: .62rem; letter-spacing: .15em; text-align: center; text-transform: uppercase; }
+.services-section, .steps-section { padding-top: 120px; padding-bottom: 120px; }
+.services-title, .steps-title { margin: 0 0 18px; font-size: clamp(2rem, 3.6vw, 3.1rem); }
+.steps-title { margin-bottom: 40px; }
+.services-section .section-lede { margin-bottom: 40px; }
+.services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6vw; margin: 0; padding: 0; list-style: none; }
+.services li { display: grid; grid-template-columns: minmax(140px, .8fr) minmax(0, 1.4fr); gap: 20px; padding: 22px 0; border-top: 1px solid var(--line); transition: border-color .2s ease; }
+.services li:hover { border-top-color: var(--cyan); }
+.services h3 { margin: 0; color: var(--cyan); font-family: "Orbitron", sans-serif; font-size: .82rem; letter-spacing: .08em; line-height: 1.5; text-transform: uppercase; }
+.services p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.7; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { padding-top: 18px; border-top: 1px solid rgba(0,246,255,.5); counter-increment: step; }
+.steps li::before { display: block; margin-bottom: 12px; content: counter(step); color: var(--pink); font-family: "Orbitron", sans-serif; font-size: 2rem; font-weight: 900; line-height: 1; text-shadow: 0 0 14px rgba(255,0,200,.5); }
+.steps h3 { margin: 0 0 8px; color: var(--paper); font-family: "Orbitron", sans-serif; font-size: .95rem; letter-spacing: .06em; text-transform: uppercase; }
+.steps p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.7; }
+.case-study { align-self: center; }
+.case-study > p { margin: 0 0 20px; color: var(--muted); line-height: 1.8; }
+.case-study blockquote { margin: 0 0 22px; padding-left: 18px; border-left: 2px solid var(--pink); }
+.case-study blockquote p { margin: 0 0 8px; color: var(--paper); font-size: 1rem; line-height: 1.7; }
+.case-study cite { color: var(--cyan); font-family: "Orbitron", sans-serif; font-size: .62rem; font-style: normal; letter-spacing: .15em; text-transform: uppercase; }
+
 @media (max-width: 960px) {
     .approach { grid-template-columns: 1fr; gap: 42px; }
 }
@@ -420,6 +444,7 @@ main > section:not(:first-child)::before { position: absolute; top: 0; right: ma
     .section-lede { max-width: 600px; }
     .contact-row { grid-template-columns: 1fr; gap: 28px; }
     .contact-action { max-width: 480px; }
+    .services, .steps, .games-grid-preview { grid-template-columns: 1fr; }
     .game-hero { grid-template-columns: 1fr; min-height: auto; padding-top: 120px; }
     .game-art { grid-row: 1; }
     .site-footer { grid-template-columns: 1fr 1fr; }
@@ -431,7 +456,7 @@ main > section:not(:first-child)::before { position: absolute; top: 0; right: ma
 @media (max-width: 520px) {
     .site-header { align-items: flex-start; flex-direction: column; gap: 8px; padding-top: 12px; padding-bottom: 12px; }
     .wordmark img { width: 30px; height: 30px; }
-    .site-nav { width: 100%; justify-content: space-between; gap: 8px; }
+    .site-nav { width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 6px 8px; }
     .site-nav a { font-size: .58rem; }
     .section-wrap { padding-right: 22px; padding-left: 22px; }
     .landing-hero { padding-top: 122px; }
@@ -446,7 +471,8 @@ main > section:not(:first-child)::before { position: absolute; top: 0; right: ma
     .hero-actions { gap: 18px; }
     .button { min-height: 48px; padding: 0 14px; font-size: .6rem; }
     .hero-note { font-size: .57rem; }
-    .about-me, .approach, .games-section, .signup-section, .contact-section { padding-top: 76px; padding-bottom: 80px; }
+    .about-me, .approach, .services-section, .steps-section, .games-section, .signup-section, .contact-section { padding-top: 76px; padding-bottom: 80px; }
+    .services li { grid-template-columns: 1fr; gap: 6px; }
     .principles { grid-template-columns: 1fr; gap: 14px; }
     .principle { padding: 22px 20px; }
     .principle p { font-size: .77rem; }
