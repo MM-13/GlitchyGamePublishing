@@ -1,12 +1,23 @@
 {
 	"name": "Glitchy Game Publishing",
 	"short_name": "GG Publishing",
-	"description": "Glitchy Game Publishing creates and publishes distinctive games.",
+	"description": "Glitchy Game Publishing is a service publisher for indie games, based in Belgium.",
 	"start_url": "/",
 	"scope": "/",
 	"display": "standalone",
 	"background_color": "#000000",
 	"theme_color": "#00f6ff",
 	"lang": "en",
-	"icons": []
+	"icons": [
+		{
+			"src": "/Assets/images/Logo_Square_Centre.png",
+			"sizes": "256x256",
+			"type": "image/png"
+		},
+		{
+			"src": "/Assets/images/Logo_Square_Centre_Alpha.png",
+			"sizes": "800x800",
+			"type": "image/png"
+		}
+	]
 }

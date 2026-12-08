@@ -8,7 +8,7 @@
     --pink: #ff00c8;
     --yellow: #fff500;
     --line: rgba(165, 190, 202, .2);
-    --logo: url("../images/Logo_Square_Centre_Alpha.png");
+    --logo: url("../images/Logo_Square_Centre_Alpha.webp");
 }
 
 * { box-sizing: border-box; }
@@ -120,7 +120,7 @@ a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
 .glitch-title::before, .glitch-title::after { position: absolute; inset: 0; content: attr(data-text); background: transparent; white-space: pre-line; }
 .glitch-title::before { color: var(--pink); mix-blend-mode: screen; clip-path: inset(0 0 100% 0); animation: landing-title-glitch-left 2.8s infinite steps(1); }
 .glitch-title::after { color: var(--cyan); mix-blend-mode: screen; clip-path: inset(0 0 100% 0); animation: landing-title-glitch-right 2.8s infinite steps(1); }
-.landing-title { margin: 0; font-size: clamp(2rem, 7vw, 5rem); }
+.landing-title { margin: 0; font-size: clamp(1.8rem, 5vw, 3.4rem); line-height: 1.15; }
 
 .hero {
     position: relative;
@@ -410,7 +410,7 @@ main > section:not(:first-child)::before { position: absolute; top: 0; right: ma
     .site-nav { gap: 16px; }
     .site-nav a { font-size: .65rem; }
     .landing-logo { width: min(440px, 68vw); margin-top: -28px; margin-bottom: -18px; }
-    .landing-title { font-size: clamp(2rem, 7vw, 3.8rem); }
+    .landing-title { font-size: clamp(1.5rem, 5.4vw, 3rem); }
     .hero { min-height: auto; grid-template-columns: 1fr; gap: 10px; padding-top: 126px; padding-bottom: 82px; }
     .hero-mark { width: min(68vw, 360px); grid-row: 1; justify-self: end; margin: -12px 2% -10px 0; }
     .hero-copy { grid-row: 2; }
@@ -437,7 +437,7 @@ main > section:not(:first-child)::before { position: absolute; top: 0; right: ma
     .landing-hero { padding-top: 122px; }
     .landing-logo { width: min(360px, 72vw); margin-top: -18px; margin-bottom: -10px; }
     .landing-eyebrow { letter-spacing: .22em; }
-    .landing-title { font-size: clamp(1.8rem, 9vw, 3rem); }
+    .landing-title { font-size: clamp(1.15rem, 5.6vw, 2rem); }
     .contact-row .contact-title { font-size: clamp(1.35rem, 7vw, 1.65rem); }
     .hero { padding-top: 122px; }
     .hero-mark { width: min(72vw, 300px); }
