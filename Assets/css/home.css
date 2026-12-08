@@ -236,7 +236,7 @@ h1 {
 .mark-scan { position: absolute; z-index: 2; inset: 12%; /*background: repeating-linear-gradient(0deg, transparent 0 5px, rgba(255,255,255,.035) 6px, transparent 7px);*/ pointer-events: none; }
 .mark-caption { position: absolute; right: 3%; bottom: 7%; left: 3%; display: flex; justify-content: space-between; color: #85939d; font-family: "Orbitron", sans-serif; font-size: .54rem; letter-spacing: .18em; }
 .mark-caption span { color: var(--pink); }
-.scroll-cue { position: absolute; bottom: 26px; left: 50%; display: flex; align-items: center; gap: 10px; transform: translateX(-50%); color: var(--cyan); font-family: "Orbitron", sans-serif; font-size: .66rem; letter-spacing: .3em; text-decoration: none; text-shadow: 0 0 10px var(--cyan); text-transform: uppercase; animation: blink 1.4s steps(1) infinite; }
+.scroll-cue { position: absolute; bottom: 26px; left: 50%; display: flex; align-items: center; gap: 10px; transform: translateX(-50%); color: var(--cyan); font-family: "Orbitron", sans-serif; font-size: .66rem; letter-spacing: .3em; text-decoration: none; text-shadow: 0 0 10px var(--cyan); text-transform: uppercase; }
 
 .about-me { display: grid; grid-template-columns: minmax(230px, .75fr) minmax(0, 1.4fr); align-items: center; gap: 8vw; padding-top: 120px; padding-bottom: 120px; background: var(--ink); }
 .about-title { margin-bottom: 0; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.18; }
@@ -360,7 +360,6 @@ main > section:not(:first-child)::before { position: absolute; top: 0; right: ma
 .game-capsule:hover img, .game-capsule:focus-visible img { animation: capsule-glitch .45s steps(1) 1; }
 
 @keyframes jitter { 0%, 100% { transform: translate(0); } 25% { transform: translate(-2px, 1px); } 50% { transform: translate(2px, -1px); } 75% { transform: translate(-1px, -1px); } }
-@keyframes blink { 50% { opacity: .25; } }
 @keyframes capsule-glitch {
     0% { transform: translate(-6px, 0); filter: hue-rotate(90deg) saturate(2); clip-path: inset(10% 0 55% 0); }
     25% { transform: translate(5px, 0); filter: hue-rotate(-90deg) saturate(2); clip-path: inset(50% 0 10% 0); }
