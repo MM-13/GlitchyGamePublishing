@@ -369,6 +369,38 @@ main > section:not(:first-child)::before { position: absolute; top: 0; right: ma
 }
 @keyframes register-progress { from { transform: translateX(-110%); } to { transform: translateX(285%); } }
 
+/* Game pages (games/<slug>/index.html, copied from games/template/) */
+.game-hero { position: relative; display: grid; min-height: 88svh; grid-template-columns: minmax(0, 1fr) minmax(280px, .9fr); align-items: center; gap: 6vw; padding-top: 130px; padding-bottom: 90px; overflow: hidden; isolation: isolate; }
+.game-hero-bg { position: absolute; z-index: -1; inset: 0; background-position: center; background-size: cover; opacity: .18; filter: blur(6px) saturate(1.3); transform: scale(1.05); }
+.game-hero-bg::after { position: absolute; inset: 0; content: ""; background: linear-gradient(transparent 40%, var(--ink)); }
+.game-title { margin: 0 0 14px; font-size: clamp(2.2rem, 6vw, 4.6rem); }
+.game-tagline { margin: 0 0 18px; color: var(--cyan); font-family: "Orbitron", sans-serif; font-size: .8rem; letter-spacing: .3em; text-shadow: 0 0 12px var(--cyan); text-transform: uppercase; }
+.game-pitch { max-width: 540px; margin-bottom: 28px; color: #c8c8c8; font-size: 1.02rem; line-height: 1.8; }
+.game-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.game-art { display: block; border: 1px solid rgba(0,246,255,.7); box-shadow: 0 0 24px rgba(0,246,255,.3), 0 0 40px rgba(255,0,200,.15); }
+.game-art img { display: block; width: 100%; height: auto; }
+.game-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; margin: 0; padding-top: 50px; padding-bottom: 50px; }
+.game-facts div { padding: 14px 18px; border-left: 1px solid var(--line); }
+.game-facts dt { margin-bottom: 4px; color: var(--cyan); font-family: "Orbitron", sans-serif; font-size: .62rem; letter-spacing: .18em; text-transform: uppercase; }
+.game-facts dd { margin: 0; color: var(--paper); font-size: .9rem; }
+.game-facts a { color: var(--paper); text-decoration-color: rgba(0,246,255,.5); text-underline-offset: 3px; }
+.game-section { padding-top: 110px; padding-bottom: 110px; }
+.game-section-title { margin: 0 0 30px; font-size: clamp(1.8rem, 3.6vw, 3rem); }
+.game-about { max-width: 720px; margin-bottom: 36px; }
+.game-about p { color: var(--muted); font-size: 1rem; line-height: 1.85; }
+.game-trailer { position: relative; display: block; max-width: 900px; aspect-ratio: 16 / 9; border: 1px solid rgba(0,246,255,.6); box-shadow: 0 0 20px rgba(0,246,255,.25); overflow: hidden; }
+.game-trailer img, .game-trailer iframe { display: block; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.game-trailer-play { position: absolute; inset: 0; display: grid; place-items: center; color: var(--paper); background: rgba(0,0,0,.35); font-family: "Orbitron", sans-serif; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase; transition: background .2s ease; }
+.game-trailer-icon { display: grid; width: 74px; height: 74px; margin: 0 auto 14px; place-items: center; border: 2px solid var(--cyan); border-radius: 50%; color: var(--cyan); font-size: 1.6rem; box-shadow: 0 0 18px rgba(0,246,255,.5); }
+.game-trailer:hover .game-trailer-play, .game-trailer:focus-visible .game-trailer-play { background: rgba(0,0,0,.15); }
+.screens { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.screens a { display: block; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid rgba(0,246,255,.35); transition: border-color .2s ease, box-shadow .2s ease; }
+.screens a:hover, .screens a:focus-visible { border-color: var(--pink); box-shadow: 0 0 18px rgba(255,0,200,.35); }
+.screens img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
+.screens a:hover img, .screens a:focus-visible img { transform: scale(1.04); }
+.game-cta { text-align: center; }
+.game-cta p { max-width: 560px; margin: 0 auto 26px; color: var(--muted); }
+
 @media (max-width: 960px) {
     .approach { grid-template-columns: 1fr; gap: 42px; }
 }
@@ -388,6 +420,8 @@ main > section:not(:first-child)::before { position: absolute; top: 0; right: ma
     .section-lede { max-width: 600px; }
     .contact-row { grid-template-columns: 1fr; gap: 28px; }
     .contact-action { max-width: 480px; }
+    .game-hero { grid-template-columns: 1fr; min-height: auto; padding-top: 120px; }
+    .game-art { grid-row: 1; }
     .site-footer { grid-template-columns: 1fr 1fr; }
     .site-footer > span { display: none; }
     .portfolio-main { padding-top: 125px; }
