@@ -341,6 +341,9 @@ h1 {
 .notify button:hover { background: var(--pink); box-shadow: 0 0 18px var(--pink); animation: jitter .25s steps(2) 2; }
 .disclaimer { max-width: 470px; margin: 8px auto 0; color: #777; font-size: .62rem; line-height: 1.35; }
 .disclaimer a { color: #999; }
+/* Honeypot field for bots: off-screen, skipped by keyboard and screen readers */
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
 iframe#hidden_iframe { display: none; }
 .status { min-height: 20px; margin-top: 14px; color: var(--yellow); font-family: "Orbitron", sans-serif; font-size: .7rem; letter-spacing: .12em; }
 .status:empty { display: none; }

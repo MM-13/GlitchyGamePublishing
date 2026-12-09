@@ -28,6 +28,45 @@ async function updateSubscriberCount() {
 updateSubscriberCount();
 setInterval(updateSubscriberCount, 5000);*/
 
+// Bot protection.
+// The Google Form has a required "Verification" question that only accepts FORM_TOKEN.
+// The token is added here at submit time, never in the HTML, so bots that post straight
+// to Google, or that scrape the form fields from the page, are rejected by Google itself.
+// EDIT: set FORM_TOKEN_ENTRY to the Verification question's entry ID (e.g. "entry.123456789").
+// Until then no token is sent and the form works as before.
+const FORM_TOKEN_ENTRY = "";
+const FORM_TOKEN = "ggp-3d3f655b2d60cc12";
+const MIN_FILL_MS = 2500; // humans take longer than this to type an email
+const pageLoadedAt = Date.now();
+
+function guardSubmit(form) {
+    const honeypot = form.querySelector(".hp input");
+    const isBot = (honeypot && honeypot.value !== "") || Date.now() - pageLoadedAt < MIN_FILL_MS;
+
+    if (isBot) {
+        // Pretend it worked so the bot moves on, but send nothing.
+        handleFormSuccess();
+        return false;
+    }
+
+    // The honeypot is ours only; a disabled field is not sent to Google.
+    if (honeypot) honeypot.disabled = true;
+
+    if (FORM_TOKEN_ENTRY) {
+        let token = form.querySelector('input[name="' + FORM_TOKEN_ENTRY + '"]');
+        if (!token) {
+            token = document.createElement("input");
+            token.type = "hidden";
+            token.name = FORM_TOKEN_ENTRY;
+            form.appendChild(token);
+        }
+        token.value = FORM_TOKEN;
+    }
+
+    showRegistrationProgress();
+    return true;
+}
+
 function showRegistrationProgress() {
     window.submitted = true;
 

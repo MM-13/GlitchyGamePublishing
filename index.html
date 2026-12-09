@@ -156,7 +156,8 @@
             <h2 class="glitch-title signup-title" id="signup-title" data-text="Get updates">Get updates</h2>
             <p class="signup-copy">Leave your email and I'll send you news about new games.</p>
 
-            <form class="notify" id="notifyForm" action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSerMQ9Ac00tpttxeSCr0DgtSrbxK6U5-hS95fB8mxqJZ1_LOw/formResponse" method="POST" target="hidden_iframe" onsubmit="showRegistrationProgress();">
+            <form class="notify" id="notifyForm" action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSerMQ9Ac00tpttxeSCr0DgtSrbxK6U5-hS95fB8mxqJZ1_LOw/formResponse" method="POST" target="hidden_iframe" onsubmit="return guardSubmit(this);">
+                <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
                 <input type="email" name="entry.43917760" placeholder="ENTER YOUR EMAIL" required aria-label="Email address">
                 <button type="submit">Notify Me</button>
             </form>

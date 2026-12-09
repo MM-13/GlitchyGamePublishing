@@ -293,6 +293,9 @@ h2::after {
     font-weight: 900;
 }
 
+/* Honeypot field for bots: off-screen, skipped by keyboard and screen readers */
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
 iframe#hidden_iframe {
     display: none;
 }
