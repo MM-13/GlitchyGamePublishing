@@ -497,43 +497,47 @@ main > section:not(:first-child)::before { position: absolute; top: 0; right: ma
     .signup-recaptcha .g-recaptcha { transform: scale(.86); transform-origin: center top; }
 }
 
-/* Intro (about 4s): the GG logo bounces hard around the screen and slams into the centre, then the
-   title and tagline glitch in, then the menu, then a short glitch on "Scroll". The "intro" class is
-   set by a script in index.html's head on every load, but not for people who ask for reduced motion.
-   Fill mode is "backwards" so the normal styles (drop shadow, float) take over again when it ends. */
-html.intro .landing-logo { animation: logo-bounce 2.2s cubic-bezier(.55,.085,.68,.53) backwards, landing-float 4s 2.5s ease-in-out infinite; }
-html.intro .landing-content { animation: logo-impact .4s 1.98s steps(1) backwards; }
-html.intro .landing-eyebrow { animation: glitch-in .8s 2.2s steps(1) backwards; }
-html.intro .landing-title { animation: glitch-in 1s 2.4s steps(1) backwards; }
-html.intro .site-header { animation: glitch-in .7s 3.3s steps(1) backwards; }
-html.intro .scroll-cue { animation: glitch-blip .35s 4s steps(1) backwards; }
+/* Intro (about 4s): the GG logo glitches in and out at random spots on the screen, then appears in
+   the centre; then the title and tagline glitch in, then the menu, then a short glitch on "Scroll".
+   The "intro" class is set by a script in index.html's head on every load, but not for people who
+   ask for reduced motion. Fill mode is "backwards" so the normal styles (drop shadow, float) take
+   over again when it ends. */
+html.intro .landing-logo { animation: logo-teleport 2s steps(1) backwards, landing-float 4s 2.1s ease-in-out infinite; }
+html.intro .landing-eyebrow { animation: glitch-in .8s 1.9s steps(1) backwards; }
+html.intro .landing-title { animation: glitch-in 1s 2.1s steps(1) backwards; }
+html.intro .site-header { animation: glitch-in .7s 3s steps(1) backwards; }
+html.intro .scroll-cue { animation: glitch-blip .35s 3.7s steps(1) backwards; }
 
-@keyframes logo-bounce {
-    0%   { opacity: 0; transform: translate(-34vw, -18vh) scale(.55); }
-    3%   { opacity: 1; transform: translate(-34vw, -18vh) scale(.55); filter: drop-shadow(-8px 0 #ff00c8) drop-shadow(8px 0 #00f6ff); }
-    16%  { transform: translate(34vw, 22vh) scale(.68, .44); }
-    19%  { transform: translate(34vw, 22vh) scale(.5, .6); filter: drop-shadow(-14px 0 #ff00c8) drop-shadow(14px 0 #00f6ff); }
-    32%  { transform: translate(-32vw, 26vh) scale(.44, .68); }
-    35%  { transform: translate(-32vw, 26vh) scale(.6, .5); clip-path: inset(30% 0 20% 0); }
-    36%  { clip-path: none; }
-    48%  { transform: translate(30vw, -14vh) scale(.68, .44); filter: hue-rotate(120deg) drop-shadow(-10px 0 #ff00c8) drop-shadow(10px 0 #00f6ff); }
-    51%  { transform: translate(30vw, -14vh) scale(.5, .6); filter: drop-shadow(-8px 0 #ff00c8) drop-shadow(8px 0 #00f6ff); }
-    62%  { transform: translate(-6vw, -20vh) scale(.44, .68); }
-    65%  { transform: translate(-6vw, -20vh) scale(.6, .5); }
-    70%  { opacity: 0; transform: translate(22vw, 8vh) scale(.6); }
-    72%  { opacity: 1; transform: translate(22vw, 8vh) scale(.6); clip-path: inset(0 0 55% 0); filter: invert(1); }
-    74%  { clip-path: none; filter: drop-shadow(-12px 0 #ff00c8) drop-shadow(12px 0 #00f6ff); }
-    90%  { transform: translate(0, 0) scale(1.3, .72); filter: drop-shadow(-16px 0 #ff00c8) drop-shadow(16px 0 #00f6ff); }
-    95%  { transform: translate(0, 0) scale(.9, 1.1); filter: drop-shadow(-4px 0 #ff00c8) drop-shadow(4px 0 #00f6ff); }
-    100% { opacity: 1; transform: none; }
-}
-@keyframes logo-impact {
-    0%   { transform: none; }
-    10%  { transform: translate(0, 12px); }
-    30%  { transform: translate(-6px, -5px); }
-    50%  { transform: translate(5px, 3px); }
-    70%  { transform: translate(-2px, -2px); }
-    100% { transform: none; }
+@keyframes logo-teleport {
+    0%   { opacity: 0; }
+    4%   { opacity: 1; transform: translate(-34vw, -18vh) scale(.6); clip-path: inset(20% 0 35% 0); filter: drop-shadow(-10px 0 #ff00c8) drop-shadow(10px 0 #00f6ff); }
+    8%   { opacity: 1; transform: translate(calc(-34vw + 12px), -18vh) scale(.6); clip-path: none; filter: drop-shadow(-5px 0 #ff00c8) drop-shadow(5px 0 #00f6ff); }
+    11%  { opacity: 0; }
+    15%  { opacity: 1; transform: translate(28vw, 20vh) scale(.5); clip-path: inset(0 0 45% 0); filter: invert(1); }
+    19%  { opacity: 1; transform: translate(calc(28vw - 16px), 20vh) scale(.5); clip-path: inset(40% 0 0 0); filter: drop-shadow(-10px 0 #ff00c8) drop-shadow(10px 0 #00f6ff); }
+    22%  { opacity: 0; }
+    25%  { opacity: 1; transform: translate(-26vw, 24vh) scale(.75) skewX(-12deg); clip-path: none; filter: hue-rotate(120deg) drop-shadow(-10px 0 #ff00c8) drop-shadow(10px 0 #00f6ff); }
+    29%  { opacity: 1; transform: translate(-26vw, 24vh) scale(.75); clip-path: inset(55% 0 10% 0); filter: drop-shadow(-5px 0 #ff00c8) drop-shadow(5px 0 #00f6ff); }
+    31%  { opacity: 0; }
+    34%  { opacity: 1; transform: translate(30vw, -14vh) scale(.45); clip-path: none; filter: drop-shadow(-10px 0 #ff00c8) drop-shadow(10px 0 #00f6ff); }
+    37%  { opacity: 0; }
+    40%  { opacity: 1; transform: translate(-8vw, -12vh) scale(.9); clip-path: inset(10% 0 50% 0); filter: drop-shadow(-10px 0 #ff00c8) drop-shadow(10px 0 #00f6ff); }
+    43%  { opacity: 1; transform: translate(calc(-8vw + 20px), -12vh) scale(.9) skewX(14deg); clip-path: inset(50% 0 5% 0); filter: hue-rotate(-90deg) drop-shadow(-5px 0 #ff00c8) drop-shadow(5px 0 #00f6ff); }
+    45%  { opacity: 0; }
+    48%  { opacity: 1; transform: translate(18vw, 6vh) scale(.55); clip-path: none; filter: invert(1); }
+    50%  { opacity: 1; transform: translate(-30vw, 2vh) scale(.6); filter: drop-shadow(-10px 0 #ff00c8) drop-shadow(10px 0 #00f6ff); }
+    52%  { opacity: 0; }
+    56%  { opacity: 1; transform: translate(6vw, 26vh) scale(.5); clip-path: inset(0 0 30% 0); filter: drop-shadow(-5px 0 #ff00c8) drop-shadow(5px 0 #00f6ff); }
+    59%  { opacity: 0; }
+    62%  { opacity: 1; transform: scale(1.2); clip-path: inset(30% 0 40% 0); filter: drop-shadow(-10px 0 #ff00c8) drop-shadow(10px 0 #00f6ff); }
+    65%  { opacity: 0; }
+    68%  { opacity: 1; transform: translate(24vw, -18vh) scale(.5); clip-path: none; filter: invert(1); }
+    70%  { opacity: 0; }
+    74%  { opacity: 1; transform: translateX(-20px); clip-path: inset(0 0 55% 0); filter: drop-shadow(-10px 0 #ff00c8) drop-shadow(10px 0 #00f6ff); }
+    78%  { opacity: 1; transform: translateX(14px); clip-path: inset(45% 0 0 0); filter: hue-rotate(90deg) drop-shadow(-10px 0 #ff00c8) drop-shadow(10px 0 #00f6ff); }
+    82%  { opacity: 1; transform: translateX(-6px); clip-path: none; filter: drop-shadow(-5px 0 #ff00c8) drop-shadow(5px 0 #00f6ff); }
+    88%  { opacity: 1; transform: translateX(3px); filter: drop-shadow(-2px 0 #ff00c8) drop-shadow(2px 0 #00f6ff); }
+    100% { opacity: 1; transform: none; clip-path: none; }
 }
 @keyframes glitch-blip {
     0%   { opacity: 0; }
