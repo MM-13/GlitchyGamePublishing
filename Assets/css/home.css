@@ -497,6 +497,42 @@ main > section:not(:first-child)::before { position: absolute; top: 0; right: ma
     .signup-recaptcha .g-recaptcha { transform: scale(.86); transform-origin: center top; }
 }
 
+/* Intro: the landing section glitches in. The "intro" class is set by a script in index.html's head,
+   once per visit, and not for people who ask for reduced motion. Fill mode is "backwards" so the
+   normal styles (drop shadow, float) take over again when it ends. */
+html.intro .landing-hero::after {
+    position: absolute; z-index: 5; inset: 0; content: ""; pointer-events: none;
+    background:
+        linear-gradient(transparent 18%, rgba(0,246,255,.55) 18% 19.5%, transparent 19.5% 47%, rgba(255,0,200,.5) 47% 51%, transparent 51% 72%, rgba(255,255,255,.35) 72% 72.8%, transparent 72.8%);
+    animation: intro-bars .7s steps(1) forwards;
+}
+html.intro .landing-logo { animation: glitch-in .8s .1s steps(1) backwards, landing-float 4s .9s ease-in-out infinite; }
+html.intro .landing-eyebrow { animation: glitch-in .55s .5s steps(1) backwards; }
+html.intro .landing-title { animation: glitch-in .65s .65s steps(1) backwards; }
+html.intro .site-header, html.intro .scroll-cue { animation: intro-fade .45s 1.15s ease-out backwards; }
+
+@keyframes glitch-in {
+    0%   { opacity: 0; }
+    10%  { opacity: 1; clip-path: inset(40% 0 45% 0); transform: translateX(-18px); filter: hue-rotate(90deg) saturate(3); }
+    20%  { opacity: 1; clip-path: inset(8% 0 70% 0); transform: translateX(14px); }
+    30%  { opacity: 0; }
+    42%  { opacity: 1; clip-path: inset(58% 0 6% 0); transform: translateX(-9px) skewX(-14deg); filter: hue-rotate(-80deg) saturate(3); }
+    56%  { opacity: 1; clip-path: inset(0 0 48% 0); transform: translateX(6px); }
+    70%  { opacity: .6; clip-path: inset(26% 0 18% 0); transform: translateX(-3px); }
+    84%  { opacity: 1; clip-path: inset(0); transform: translateX(2px); }
+    100% { opacity: 1; clip-path: inset(0); transform: none; }
+}
+@keyframes intro-bars {
+    0%   { opacity: 1; transform: translateY(0); }
+    15%  { opacity: 0; }
+    25%  { opacity: 1; transform: translateY(-22vh) scaleY(1.6); }
+    45%  { opacity: .7; transform: translateY(14vh); }
+    60%  { opacity: 0; }
+    72%  { opacity: .5; transform: translateY(-8vh) scaleY(.6); }
+    100% { opacity: 0; }
+}
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

@@ -17,6 +17,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="Assets/css/home.css" />
+    <script>
+        // Glitch-in intro on the first page view of a visit (see "Intro" in home.css).
+        try {
+            if (!sessionStorage.getItem("introSeen") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                document.documentElement.classList.add("intro");
+                sessionStorage.setItem("introSeen", "1");
+            }
+        } catch (e) {}
+    </script>
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://glitchygamepublishing.com/" />
