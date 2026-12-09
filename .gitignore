@@ -1,0 +1,14 @@
+# Not part of the website. GitHub Pages publishes everything committed, so working files stay out.
+
+# Claude Code settings and preview config
+.claude/
+
+# Drafts, comparison pages and PDFs
+Claude outputs/
+
+# Email templates, pasted into MailerLite by hand
+mail.html
+mail-mailerlite.html
+
+# Source art; the site uses the smaller header-capsule.jpg
+games/huntsman-isle/HuntsmanIsle_Capsule.png

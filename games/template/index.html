@@ -79,11 +79,9 @@
             <!-- <span>GG<span class="wordmark-accent">P</span></span> -->
         </a>
         <nav class="site-nav" aria-label="Main navigation">
+            <a href="../../#how">How I work</a>
+            <a href="../../#games">Games</a>
             <a href="../../#about">About</a>
-            <a href="../../#services">Services</a>
-            <a href="../../#values">How I work</a>
-            <a href="../">Games</a>
-            <a href="../../#signup">Updates</a>
             <a class="nav-contact" href="../../#contact">Contact</a>
         </nav>
     </header>
@@ -101,9 +99,7 @@
                     <a class="button button-outline" href="https://DEVELOPER-WEBSITE" target="_blank" rel="noopener noreferrer">DEVELOPER NAME website</a>
                 </div>
             </div>
-            <a class="game-art" href="https://store.steampowered.com/app/STEAM-APP-ID/" target="_blank" rel="noopener noreferrer" aria-label="GAME TITLE on Steam">
-                <img src="header-capsule.jpg" alt="GAME TITLE key art" width="920" height="430" />
-            </a>
+            <div class="game-trailer game-hero-trailer"><iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="GAME TITLE trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         </section>
 
         <!-- EDIT: one row per fact; links are fine inside the dd -->
@@ -116,25 +112,21 @@
             <div><dt>Genre</dt><dd>GENRE</dd></div>
         </dl>
 
-        <section class="game-section section-wrap" aria-labelledby="trailer-title">
-            <h2 class="glitch-title game-section-title" id="trailer-title" data-text="Trailer">Trailer</h2>
-            <a class="game-trailer" href="https://store.steampowered.com/app/STEAM-APP-ID/" target="_blank" rel="noopener noreferrer">
-                <img src="header-capsule.jpg" alt="" loading="lazy" />
-                <span class="game-trailer-play"><span>
-                    <span class="game-trailer-icon" aria-hidden="true">▶</span>
-                    Watch the trailer on Steam
-                </span></span>
-            </a>
-            <!-- EDIT: or embed a YouTube trailer instead of the link above:
-            <div class="game-trailer"><iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID" title="GAME TITLE trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
-            -->
-        </section>
-
         <section class="game-section section-wrap" aria-labelledby="about-game-title">
             <h2 class="glitch-title game-section-title" id="about-game-title" data-text="The game">The game</h2>
             <div class="game-about">
                 <p>FIRST PARAGRAPH ABOUT THE GAME.</p>
                 <p>SECOND PARAGRAPH (OPTIONAL).</p>
+            </div>
+            <!-- EDIT: one <li> per screenshot: full-size image in href, small one in img src -->
+            <div class="screens-slider" role="region" aria-roledescription="carousel" aria-label="GAME TITLE screenshots">
+                <button class="screens-nav" type="button" data-dir="-1" aria-label="Previous screenshots">‹</button>
+                <ul class="screens" tabindex="0">
+                    <li><a href="SCREENSHOT-1.jpg" target="_blank" rel="noopener noreferrer"><img src="SCREENSHOT-1-SMALL.jpg" alt="GAME TITLE screenshot 1" loading="lazy" width="600" height="338" /></a></li>
+                    <li><a href="SCREENSHOT-2.jpg" target="_blank" rel="noopener noreferrer"><img src="SCREENSHOT-2-SMALL.jpg" alt="GAME TITLE screenshot 2" loading="lazy" width="600" height="338" /></a></li>
+                    <li><a href="SCREENSHOT-3.jpg" target="_blank" rel="noopener noreferrer"><img src="SCREENSHOT-3-SMALL.jpg" alt="GAME TITLE screenshot 3" loading="lazy" width="600" height="338" /></a></li>
+                </ul>
+                <button class="screens-nav" type="button" data-dir="1" aria-label="Next screenshots">›</button>
             </div>
             <!-- EDIT: 2 to 6 feature cards -->
 <div class="principles">
@@ -157,15 +149,21 @@
             </div>
         </section>
 
-        <section class="game-section section-wrap" aria-labelledby="screens-title">
-            <h2 class="glitch-title game-section-title" id="screens-title" data-text="Screenshots">Screenshots</h2>
-            <!-- EDIT: small image in img src, full-size image in href -->
-<div class="screens">
-                <a href="SCREENSHOT-1-FULL.jpg" target="_blank" rel="noopener noreferrer"><img src="SCREENSHOT-1-SMALL.jpg" alt="GAME TITLE screenshot 1" loading="lazy" width="600" height="338" /></a>
-                <a href="SCREENSHOT-2-FULL.jpg" target="_blank" rel="noopener noreferrer"><img src="SCREENSHOT-2-SMALL.jpg" alt="GAME TITLE screenshot 2" loading="lazy" width="600" height="338" /></a>
-                <a href="SCREENSHOT-3-FULL.jpg" target="_blank" rel="noopener noreferrer"><img src="SCREENSHOT-3-SMALL.jpg" alt="GAME TITLE screenshot 3" loading="lazy" width="600" height="338" /></a>
+        <!-- EDIT (optional): case study, for games where you can show how you worked on it.
+        <section class="game-section section-wrap" aria-labelledby="case-title">
+            <div class="case-layout">
+                <div>
+                    <h2 class="glitch-title game-section-title" id="case-title" data-text="CASE STUDY TITLE">CASE STUDY TITLE</h2>
+                    <p class="section-lede case-intro">ONE OR TWO LINES ON WHERE THE GAME WAS WHEN YOU STARTED.</p>
+                </div>
+                <ol class="timeline">
+                    <li><h3>STEP</h3><p>ONE LINE.</p></li>
+                    <li><h3>STEP</h3><p>ONE LINE.</p></li>
+                    <li><h3>STEP</h3><p>ONE LINE.</p></li>
+                </ol>
             </div>
         </section>
+        -->
 
         <section class="game-section game-cta section-wrap" aria-labelledby="cta-title">
             <h2 class="glitch-title game-section-title" id="cta-title" data-text="Wishlist GAME TITLE">Wishlist GAME TITLE</h2>
@@ -229,7 +227,13 @@
             </a>
         </div>
         <small>© 2026 Glitchy Game Publishing / Belgium</small>
+        <!-- Legal details Belgian law requires on a business website (Code of Economic Law, book XII).
+             Fill in and uncomment. For a sole proprietorship the VAT number is BE + the enterprise number;
+             a company (BV/SRL) also adds its legal form and "RPR/RPM" + the court, e.g. "BV, RPR Gent".
+        <small class="footer-legal">Glitchy Game Publishing · REGISTERED ADDRESS · Enterprise no. 0XXX.XXX.XXX · VAT BE 0XXX.XXX.XXX</small> -->
     </footer>
+
+    <script src="../../Assets/js/game.js"></script>
 </body>
 
 </html>
