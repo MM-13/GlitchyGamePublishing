@@ -241,7 +241,7 @@ h1 {
 .about-me { display: grid; grid-template-columns: minmax(230px, .75fr) minmax(0, 1.4fr); align-items: center; gap: 8vw; padding-top: 120px; padding-bottom: 120px; background: var(--ink); }
 .about-title { margin-bottom: 0; font-size: clamp(2rem, 3.6vw, 3.1rem); line-height: 1.18; }
 .about-me-copy { max-width: 680px; }
-.about-me-copy p { margin: 0 0 18px; color: var(--muted); font-size: 1rem; line-height: 1.85; }
+.about-me-copy p { margin: 0 0 18px; color: #c4cdd2; font-size: 1rem; line-height: 1.85; }
 .about-me-copy p:last-child { margin-bottom: 0; color: #c4cdd2; }
 .approach { display: grid; grid-template-columns: minmax(360px, .9fr) minmax(0, 1.3fr); align-items: center; gap: 6vw; padding-top: 120px; padding-bottom: 120px; background: var(--ink); }
 .section-heading .glitch-title { letter-spacing: .08em; }
@@ -497,40 +497,76 @@ main > section:not(:first-child)::before { position: absolute; top: 0; right: ma
     .signup-recaptcha .g-recaptcha { transform: scale(.86); transform-origin: center top; }
 }
 
-/* Intro: the landing section glitches in. The "intro" class is set by a script in index.html's head,
-   once per visit, and not for people who ask for reduced motion. Fill mode is "backwards" so the
-   normal styles (drop shadow, float) take over again when it ends. */
+/* Intro: the landing section glitches in (about 3.5s). The "intro" class is set by a script in
+   index.html's head on every load, but not for people who ask for reduced motion. Fill mode is
+   "backwards" so the normal styles (drop shadow, float) take over again when it ends.
+   The flashing parts are thin bars, never the whole screen, to stay clear of seizure triggers. */
 html.intro .landing-hero::after {
-    position: absolute; z-index: 5; inset: 0; content: ""; pointer-events: none;
-    background:
-        linear-gradient(transparent 18%, rgba(0,246,255,.55) 18% 19.5%, transparent 19.5% 47%, rgba(255,0,200,.5) 47% 51%, transparent 51% 72%, rgba(255,255,255,.35) 72% 72.8%, transparent 72.8%);
-    animation: intro-bars .7s steps(1) forwards;
+    position: absolute; z-index: 5; inset: 0; content: ""; pointer-events: none; opacity: 0;
+    background: linear-gradient(transparent 18%, rgba(0,246,255,.6) 18% 19.5%, transparent 19.5% 47%, rgba(255,0,200,.55) 47% 51%, transparent 51% 72%, rgba(255,255,255,.4) 72% 72.8%, transparent 72.8% 86%, rgba(0,246,255,.45) 86% 88%, transparent 88%);
+    animation: intro-bars 2.6s steps(1) forwards;
 }
-html.intro .landing-logo { animation: glitch-in .8s .1s steps(1) backwards, landing-float 4s .9s ease-in-out infinite; }
-html.intro .landing-eyebrow { animation: glitch-in .55s .5s steps(1) backwards; }
-html.intro .landing-title { animation: glitch-in .65s .65s steps(1) backwards; }
-html.intro .site-header, html.intro .scroll-cue { animation: intro-fade .45s 1.15s ease-out backwards; }
+html.intro .landing-hero::before {
+    position: absolute; z-index: 5; top: -30vh; left: 0; width: 100%; height: 30vh; content: ""; pointer-events: none; opacity: 0;
+    background: repeating-linear-gradient(transparent 0 3px, rgba(0,246,255,.22) 3px 5px);
+    animation: intro-band 2.6s steps(14) forwards;
+}
+html.intro .landing-content { animation: intro-shake 2.6s .3s steps(1) backwards; }
+html.intro .landing-logo { animation: glitch-in 1.9s .3s steps(1) backwards, landing-float 4s 2.2s ease-in-out infinite; }
+html.intro .landing-eyebrow { animation: glitch-in 1.1s 1.5s steps(1) backwards; }
+html.intro .landing-title { animation: glitch-in 1.4s 1.9s steps(1) backwards; }
+html.intro .site-header, html.intro .scroll-cue { animation: intro-fade .5s 3.2s ease-out backwards; }
 
 @keyframes glitch-in {
     0%   { opacity: 0; }
-    10%  { opacity: 1; clip-path: inset(40% 0 45% 0); transform: translateX(-18px); filter: hue-rotate(90deg) saturate(3); }
-    20%  { opacity: 1; clip-path: inset(8% 0 70% 0); transform: translateX(14px); }
-    30%  { opacity: 0; }
-    42%  { opacity: 1; clip-path: inset(58% 0 6% 0); transform: translateX(-9px) skewX(-14deg); filter: hue-rotate(-80deg) saturate(3); }
-    56%  { opacity: 1; clip-path: inset(0 0 48% 0); transform: translateX(6px); }
-    70%  { opacity: .6; clip-path: inset(26% 0 18% 0); transform: translateX(-3px); }
-    84%  { opacity: 1; clip-path: inset(0); transform: translateX(2px); }
+    6%   { opacity: 1; clip-path: inset(42% 0 50% 0); transform: translateX(-60px) skewX(30deg); filter: hue-rotate(90deg) drop-shadow(-10px 0 #ff00c8) drop-shadow(10px 0 #00f6ff); }
+    10%  { opacity: 0; }
+    16%  { opacity: 1; clip-path: inset(5% 0 80% 0); transform: translateX(45px) scaleY(1.8); filter: drop-shadow(-8px 0 #ff00c8) drop-shadow(8px 0 #00f6ff); }
+    20%  { opacity: 1; clip-path: inset(70% 0 10% 0); transform: translateX(-30px); filter: invert(1); }
+    26%  { opacity: 0; }
+    32%  { opacity: 1; clip-path: inset(20% 0 55% 0); transform: translateX(70px) skewX(-25deg); filter: hue-rotate(-120deg) saturate(4) drop-shadow(-12px 0 #ff00c8) drop-shadow(12px 0 #00f6ff); }
+    38%  { opacity: 1; clip-path: inset(0 0 60% 0); transform: translateX(-20px); }
+    44%  { opacity: .4; clip-path: inset(50% 0 0 0); transform: translateX(25px) scaleX(1.15); }
+    50%  { opacity: 0; }
+    56%  { opacity: 1; clip-path: inset(10% 0 30% 0); transform: translateX(-40px) skewX(15deg); filter: invert(1) drop-shadow(-6px 0 #ff00c8); }
+    62%  { opacity: 1; clip-path: inset(35% 0 35% 0); transform: translateX(12px) scaleY(2.4); }
+    68%  { opacity: 1; clip-path: inset(0 0 25% 0); transform: translateX(-8px); filter: drop-shadow(-6px 0 #ff00c8) drop-shadow(6px 0 #00f6ff); }
+    74%  { opacity: .7; clip-path: inset(60% 0 0 0); transform: translateX(18px); }
+    80%  { opacity: 1; clip-path: inset(0); transform: translateX(-6px) skewX(-6deg); filter: drop-shadow(-4px 0 #ff00c8) drop-shadow(4px 0 #00f6ff); }
+    86%  { opacity: 1; clip-path: inset(15% 0 70% 0); transform: translateX(30px); }
+    91%  { opacity: 1; clip-path: inset(0); transform: translateX(3px); filter: drop-shadow(-3px 0 #ff00c8) drop-shadow(3px 0 #00f6ff); }
     100% { opacity: 1; clip-path: inset(0); transform: none; }
+}
+@keyframes intro-shake {
+    0%, 100% { transform: none; }
+    8%   { transform: translate(-8px, 3px); }
+    12%  { transform: translate(6px, -4px); }
+    16%  { transform: none; }
+    30%  { transform: translate(10px, 2px) skewX(-3deg); }
+    34%  { transform: translate(-7px, -3px); }
+    38%  { transform: none; }
+    55%  { transform: translate(-5px, 4px); }
+    59%  { transform: translate(8px, 0) skewX(4deg); }
+    63%  { transform: none; }
+    78%  { transform: translate(4px, -2px); }
+    82%  { transform: none; }
 }
 @keyframes intro-bars {
     0%   { opacity: 1; transform: translateY(0); }
-    15%  { opacity: 0; }
-    25%  { opacity: 1; transform: translateY(-22vh) scaleY(1.6); }
-    45%  { opacity: .7; transform: translateY(14vh); }
+    8%   { opacity: 0; }
+    14%  { opacity: 1; transform: translateY(-22vh) scaleY(1.6); }
+    22%  { opacity: .7; transform: translateY(14vh); filter: hue-rotate(160deg); }
+    28%  { opacity: 0; }
+    36%  { opacity: 1; transform: translateY(-8vh) scaleY(.6); filter: none; }
+    44%  { opacity: 0; }
+    52%  { opacity: .8; transform: translateY(26vh) scaleY(2.2); filter: hue-rotate(-100deg); }
     60%  { opacity: 0; }
-    72%  { opacity: .5; transform: translateY(-8vh) scaleY(.6); }
+    70%  { opacity: .6; transform: translateY(-30vh); filter: none; }
+    78%  { opacity: 0; }
+    86%  { opacity: .4; transform: translateY(6vh) scaleY(.5); }
     100% { opacity: 0; }
 }
+@keyframes intro-band { from { opacity: 1; transform: translateY(0); } 99% { opacity: 1; } to { opacity: 0; transform: translateY(160vh); } }
 @keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
