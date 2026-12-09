@@ -29,15 +29,18 @@ updateSubscriberCount();
 setInterval(updateSubscriberCount, 5000);*/
 
 // Bot protection.
-// The Google Form has a required "Verification" question that only accepts FORM_TOKEN.
-// The token is added here at submit time, never in the HTML, so bots that post straight
-// to Google, or that scrape the form fields from the page, are rejected by Google itself.
-// EDIT: set FORM_TOKEN_ENTRY to the Verification question's entry ID (e.g. "entry.123456789").
-// Until then no token is sent and the form works as before.
-const FORM_TOKEN_ENTRY = "";
-const FORM_TOKEN = "ggp-3d3f655b2d60cc12";
+// MailerLite checks the reCAPTCHA itself and uses double opt-in, so fake sign-ups are
+// rejected or never confirmed. The honeypot and minimum fill time below also stop simple
+// bots before anything is sent.
 const MIN_FILL_MS = 2500; // humans take longer than this to type an email
 const pageLoadedAt = Date.now();
+
+function setStatus(text) {
+    const status = document.getElementById("status");
+    status.className = "status";
+    status.textContent = text;
+    status.removeAttribute("aria-label");
+}
 
 function guardSubmit(form) {
     const honeypot = form.querySelector(".hp input");
@@ -49,19 +52,20 @@ function guardSubmit(form) {
         return false;
     }
 
-    // The honeypot is ours only; a disabled field is not sent to Google.
-    if (honeypot) honeypot.disabled = true;
-
-    if (FORM_TOKEN_ENTRY) {
-        let token = form.querySelector('input[name="' + FORM_TOKEN_ENTRY + '"]');
-        if (!token) {
-            token = document.createElement("input");
-            token.type = "hidden";
-            token.name = FORM_TOKEN_ENTRY;
-            form.appendChild(token);
+    // Forms with a reCAPTCHA box need it ticked; MailerLite would reject the sign-up otherwise.
+    if (form.querySelector(".g-recaptcha")) {
+        if (!window.grecaptcha) {
+            setStatus("THE ROBOT CHECK DIDN'T LOAD. RELOAD THE PAGE AND TRY AGAIN.");
+            return false;
         }
-        token.value = FORM_TOKEN;
+        if (grecaptcha.getResponse() === "") {
+            setStatus("TICK THE \"I'M NOT A ROBOT\" BOX FIRST.");
+            return false;
+        }
     }
+
+    // The honeypot is ours only; a disabled field is not sent.
+    if (honeypot) honeypot.disabled = true;
 
     showRegistrationProgress();
     return true;
@@ -77,15 +81,12 @@ function showRegistrationProgress() {
 }
 
 function handleFormSuccess() {
-    // Display your custom confirmation message
-    const status = document.getElementById("status");
-    status.className = "status";
-    status.textContent = "SIGNAL RECEIVED — YOU'RE ON THE LIST";
-    status.removeAttribute("aria-label");
-
-    // Clear the text input box
     const form = document.getElementById("notifyForm");
+    setStatus(form.dataset.success || "SIGNAL RECEIVED. YOU'RE ON THE LIST.");
+
+    // Clear the email box; a reCAPTCHA answer only works once, so reset it too.
     form.reset();
+    if (window.grecaptcha && form.querySelector(".g-recaptcha")) grecaptcha.reset();
 
     // Reset the submission flag so they can enter a different email if needed
     window.submitted = false;
