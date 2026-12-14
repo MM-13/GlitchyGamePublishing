@@ -1,3 +1,8 @@
+// Phone menu: the links jump within this page, so close the menu after a tap (coming-soon.html has no menu).
+document.getElementById("site-nav")?.addEventListener("click", (event) => {
+    if (event.target.closest("a")) event.currentTarget.hidePopover?.();
+});
+
 // Track whether the form has been physically submitted by the user
 window.submitted = false;
 
