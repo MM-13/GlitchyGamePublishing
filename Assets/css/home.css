@@ -250,6 +250,7 @@ h1 {
 .about-me-copy { max-width: 680px; }
 .about-me-copy p { margin: 0 0 18px; color: #c4cdd2; font-size: 1rem; line-height: 1.85; }
 .about-me-copy p:last-child { margin-bottom: 0; color: #c4cdd2; }
+.about-me-copy a { text-decoration-color: rgba(0,246,255,.7); }
 .approach { display: grid; grid-template-columns: minmax(360px, .9fr) minmax(0, 1.3fr); align-items: center; gap: 6vw; padding-top: 120px; padding-bottom: 120px; background: var(--ink); }
 .section-heading .glitch-title { letter-spacing: .08em; }
 .section-heading .values-title { font-size: clamp(2rem, 3.6vw, 3.1rem); }
