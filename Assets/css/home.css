@@ -675,6 +675,11 @@ html.intro .landing-sub, html.intro .landing-actions { animation: glitch-in .6s 
 /* Each section fills a screen, content centred vertically; content sits inside the divider lines */
 .section-wrap { padding-right: max(12vw, 24px); padding-left: max(12vw, 24px); }
 .home-main > section { min-height: 100svh; }
+/* The middle sections fit their content: only the opening and "Have a game with potential?" fill a screen */
+.home-main > .why-section, .home-main > .how-section, .home-main > .services-section, .home-main > .games-list-section, .home-main > .about-me { min-height: 0; padding-top: 140px; padding-bottom: 140px; }
+@media (max-width: 520px) {
+    .home-main > .why-section, .home-main > .how-section, .home-main > .services-section, .home-main > .games-list-section, .home-main > .about-me { padding-top: 88px; padding-bottom: 88px; }
+}
 .why-section, .how-section, .services-section, .games-list-section, .steps-section { display: flex; flex-direction: column; justify-content: center; }
 .about-me { align-content: center; }
 .games-all { align-self: center; }
