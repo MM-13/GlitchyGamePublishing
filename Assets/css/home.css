@@ -282,8 +282,8 @@ h1 {
 .contact-action p { max-width: 440px; margin-bottom: 22px; color: var(--muted); font-size: .9rem; line-height: 1.75; }
 /* Button and email stack in a column as wide as the email, so the button matches it */
 .contact-action { display: grid; width: fit-content; }
-.contact-action .button { min-height: 58px; margin-bottom: 14px; font-size: .95rem; font-weight: 900; text-align: center; }
-.contact-action .contact-email { font-size: .88rem; }
+.contact-action .button { min-height: 86px; padding: 0 40px; font-size: 1.6rem; font-weight: 900; text-align: center; }
+.site-footer .contact-email { margin: 6px auto 0; }
 .contact-email { display: block; width: fit-content; color: #a7b2ba; font-size: .75rem; text-decoration-color: rgba(0,246,255,.4); text-underline-offset: 4px; }
 .site-footer { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: center; gap: 20px; padding: 28px max(8vw, 24px) 24px; border-top: 1px solid var(--line); background: var(--ink); }
 .footer-brand { color: var(--paper); font-family: "Orbitron", sans-serif; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
@@ -508,7 +508,6 @@ main > section:not(:first-child)::before { position: absolute; top: 0; right: ma
     .footer-links::after { flex-basis: 100%; order: 1; content: ""; }
     .footer-links a { padding: 8px 4px; font-size: .7rem; }
     .footer-links .social-icon { width: 44px; height: 44px; order: 2; padding: 0; }
-    .site-footer > span { display: none; }
     .portfolio-main { padding-top: 125px; }
     .portfolio-heading { margin-bottom: 8px; }
 }
