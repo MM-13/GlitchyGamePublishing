@@ -15,7 +15,7 @@
     <link rel="apple-touch-icon" href="Assets/images/Logo_Square_Centre.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="Assets/css/home.css" />
     <script>
         // Glitch-in intro on every page load (see "Intro" in home.css), except for reduced motion.
@@ -77,10 +77,9 @@
         </a>
         <button class="nav-toggle" type="button" popovertarget="site-nav" aria-label="Menu"><span></span></button>
         <nav class="site-nav" id="site-nav" popover aria-label="Main navigation">
-            <a href="#why">Why</a>
+            <a href="#games">Games</a>
             <a href="#how">How I work</a>
             <a href="#services">Services</a>
-            <a href="#games">Games</a>
             <a href="#about">About</a>
             <a class="nav-contact" href="#contact">Contact</a>
         </nav>
@@ -100,21 +99,56 @@
                     <a class="text-link" href="#how">How I work <span aria-hidden="true">→</span></a>
                 </div>
             </div>
-            <a class="scroll-cue" href="#why">Scroll <span aria-hidden="true">▼</span></a>
+            <a class="scroll-cue" href="#games">Scroll <span aria-hidden="true">↓</span></a>
         </section>
 
-        <section class="why-section section-wrap" id="why" aria-labelledby="why-title">
-            <h2 class="glitch-title why-title" id="why-title" aria-label="You'd rather be making the game." data-text="You'd rather be making the game.">You'd rather be making the game.</h2>
-            <div class="why-lines">
-                <p>Most developers I talk to say the same thing. They know the marketing has to happen, but they'd rather put that time into making the best game they can. Some don't know where to start.</p>
-                <p>Meanwhile the Steam page sits half done and launch day gets closer.</p>
-                <p>That's the part I take over, so you can put everything into the game.</p>
-            </div>
-            <p class="why-belief">I also think a lot of good games are almost right. Sometimes they need someone outside the team to point out what's still missing.</p>
+        <section class="games-list-section section-wrap" id="games" aria-labelledby="games-title">
+            <div class="game-hero-bg" style="background-image: url('games/dungeon-idler/header-capsule.jpg')" aria-hidden="true"></div>
+            <h2 class="glitch-title games-list-title" id="games-title" aria-label="Games" data-text="Games">Games</h2>
+            <article class="feature" aria-labelledby="feature-title">
+                <div class="feature-media">
+                <a class="game-capsule feature-art" href="games/dungeon-idler/" aria-label="Dungeon Idler">
+                    <img src="games/dungeon-idler/header-capsule.jpg" alt="" width="920" height="430" />
+                </a>
+                <div class="feature-shots">
+                    <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4026520/4b4acb513b1876daf355e025b619c0955176614e/ss_4b4acb513b1876daf355e025b619c0955176614e.600x338.jpg" alt="Dungeon Idler: fighting a monster in a dungeon corridor" loading="lazy" width="600" height="338" />
+                    <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4026520/e966158a653657ec314db930d23fe690d76966d6/ss_e966158a653657ec314db930d23fe690d76966d6.600x338.jpg" alt="Dungeon Idler: a trader offering a deal between fights" loading="lazy" width="600" height="338" />
+                </div>
+                </div>
+                <div class="feature-text">
+                <div class="feature-name">
+                    <h3 id="feature-title">Dungeon Idler</h3>
+                    <p>Publishing with Team Hooligan</p>
+                </div>
+                <div class="feature-copy">
+                    <p>The team already had a Steam page when I joined. I started with market research, then reworked the store page. After that came a playtest event with the team and the first outreach to creators and press.</p>
+                    <div class="game-actions">
+                        <a class="button button-primary" href="games/dungeon-idler/#case-title">Read the case study</a>
+                        <a class="button button-outline" href="https://store.steampowered.com/app/4026520/Dungeon_Idler/" target="_blank" rel="noopener noreferrer">Wishlist on Steam</a>
+                    </div>
+                </div>
+                </div>
+            </article>
+            <article class="feature-second" aria-labelledby="second-title">
+                <a class="game-capsule" href="games/huntsman-isle/" aria-label="Huntsman Isle">
+                    <img src="games/huntsman-isle/header-capsule.jpg" alt="" loading="lazy" width="1440" height="674" />
+                </a>
+                <div>
+                    <h3 id="second-title">Huntsman Isle</h3>
+                    <p>My student project, as producer. A first-person survival horror game about getting off an island while something hunts you.</p>
+                    <div class="game-actions">
+                        <a class="text-link" href="games/huntsman-isle/">See Huntsman Isle <span aria-hidden="true">→</span></a>
+                        <a class="text-link" href="games/">All games <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+            </article>
         </section>
 
         <section class="how-section section-wrap" id="how" aria-labelledby="how-title">
-            <h2 class="glitch-title how-title" id="how-title" aria-label="I work as part of your team." data-text="I work as part of your team.">I work as part of your team.</h2>
+            <div class="how-intro">
+                <h2 class="glitch-title how-title" id="how-title" aria-label="You'd rather be making the game." data-text="You'd rather be making the game.">You'd rather be making the game.</h2>
+                <p>Most developers I talk to know the marketing has to happen, but they'd rather put that time into making the best game they can. That's the part I take over, and I work on it as part of your team.</p>
+            </div>
             <div class="pillars">
                 <article class="principle">
                     <h3>The game stays yours</h3>
@@ -129,7 +163,6 @@
                     <p>It's the same one I work from, so you always know what I'm doing and what comes next.</p>
                 </article>
             </div>
-            <p class="how-note">I'll keep you in the loop at every stage.</p>
         </section>
 
         <section class="services-section section-wrap" id="services" aria-labelledby="services-title">
@@ -145,6 +178,27 @@
                     <h3>Steam page</h3>
                     <p>Tags, short description, the about section, and which screenshots go where. Set up so the players who like games like yours find it and wishlist it.</p>
                     <p class="service-result"><span>You end up with:</span> a finished store page.</p>
+                    <!-- Text and tags copied from the live Steam page on December 22, 2026: update them here when the page changes -->
+                    <figure class="store-proof">
+                        <figcaption>What changed on the Dungeon Idler page</figcaption>
+                        <div class="store-shots">
+                            <p class="store-label">Better screenshots</p>
+                            <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4026520/b55f882551254be37ba218b7bab896421e6dcf8a/ss_b55f882551254be37ba218b7bab896421e6dcf8a.1920x1080.jpg" alt="Dungeon Idler screenshot: a fight against an elite enemy" loading="lazy" width="1920" height="1080" />
+                            <div class="store-thumbs">
+                                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4026520/2a17b2cfc76eb733e64f8875e6cb530866074a0c/ss_2a17b2cfc76eb733e64f8875e6cb530866074a0c.600x338.jpg" alt="" loading="lazy" width="600" height="338" />
+                                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4026520/def08cc2c7d814e52450c33788dd9dc408a9d405/ss_def08cc2c7d814e52450c33788dd9dc408a9d405.600x338.jpg" alt="" loading="lazy" width="600" height="338" />
+                                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4026520/399096f709b530ec2ba002c23e360d4f232b6eab/ss_399096f709b530ec2ba002c23e360d4f232b6eab.600x338.jpg" alt="" loading="lazy" width="600" height="338" />
+                                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4026520/8296b0b33683887702368e4a2c19888554ca9e48/ss_8296b0b33683887702368e4a2c19888554ca9e48.600x338.jpg" alt="" loading="lazy" width="600" height="338" />
+                            </div>
+                        </div>
+                        <div class="store-info">
+                            <p class="store-label">Rewritten short description</p>
+                            <blockquote cite="https://store.steampowered.com/app/4026520/Dungeon_Idler/">Fight your way through the endless corridors of Dungeon Idler, an idle roguelite dungeon crawler where death is just another step to power! Collect gear, exploit enemy weaknesses, and upgrade your skills to push further with every run. Fight, die, upgrade, repeat!</blockquote>
+                            <p class="store-label">New tags</p>
+                            <ul class="store-tags"><li>RPG</li><li>Auto Battler</li><li>Idler</li><li>Roguelite</li><li>Dungeon Crawler</li></ul>
+                            <a class="text-link" href="https://store.steampowered.com/app/4026520/Dungeon_Idler/" target="_blank" rel="noopener noreferrer">Dungeon Idler on Steam <span aria-hidden="true">→</span></a>
+                        </div>
+                    </figure>
                 </li>
                 <li class="principle">
                     <h3>Marketing</h3>
@@ -155,30 +209,9 @@
             <p class="services-extras">On request: a studio website & community management.</p>
         </section>
 
-        <section class="games-list-section section-wrap" id="games" aria-labelledby="games-title">
-            <h2 class="glitch-title games-list-title" id="games-title" aria-label="Games" data-text="Games">Games</h2>
-            <div class="games-list">
-                <figure class="game-entry">
-                    <a class="game-capsule" href="games/dungeon-idler/" aria-label="Dungeon Idler">
-                        <img src="games/dungeon-idler/header-capsule.jpg" alt="Dungeon Idler capsule art" />
-                        <span class="game-capsule-title" aria-hidden="true">Dungeon Idler</span>
-                    </a>
-                    <figcaption>Publishing with Team Hooligan</figcaption>
-                </figure>
-                <figure class="game-entry">
-                    <a class="game-capsule" href="games/huntsman-isle/" aria-label="Huntsman Isle">
-                        <img src="games/huntsman-isle/header-capsule.jpg" alt="Huntsman Isle capsule art" />
-                        <span class="game-capsule-title" aria-hidden="true">Huntsman Isle</span>
-                    </a>
-                    <figcaption>My student project, as producer</figcaption>
-                </figure>
-            </div>
-            <a class="button button-outline games-all" href="games/">All games</a>
-        </section>
-
         <section class="about-me section-wrap" id="about" aria-labelledby="about-title">
             <div class="about-me-heading">
-                <h2 class="glitch-title about-title" id="about-title" aria-label="Who's behind it." data-text="Who's behind it.">About Me</h2>
+                <h2 class="glitch-title about-title" id="about-title" data-text="About Me">About Me</h2>
                 <img class="about-photo" src="Assets/Pictures/Profile.jpg" alt="Matthias Maes" />
             </div>
             <div class="about-me-copy">
@@ -211,8 +244,10 @@
 
         <section class="signup-band section-wrap" id="signup" aria-labelledby="signup-title">
             <div class="signup-block">
+            <div class="signup-intro">
             <h2 class="glitch-title signup-title" id="signup-title" aria-label="Updates from the publishing side." data-text="Updates from the publishing side.">Updates from the publishing side.</h2>
             <p class="signup-copy">What I'm working on, learnings, and news about the games I publish.</p>
+            </div>
 
             <!-- Sign-ups go to MailerLite (double opt-in). reCAPTCHA is switched on in the MailerLite form,
                  so MailerLite rejects sign-ups without it. -->

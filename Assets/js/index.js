@@ -3,6 +3,18 @@ document.getElementById("site-nav")?.addEventListener("click", (event) => {
     if (event.target.closest("a")) event.currentTarget.hidePopover?.();
 });
 
+// The one scroll effect on the homepage: the featured game's art glitches in the first time it comes into view.
+const featureArt = document.querySelector(".feature-art");
+if (featureArt && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    featureArt.classList.add("is-waiting");
+    new IntersectionObserver(([entry], observer) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        featureArt.classList.replace("is-waiting", "is-arriving");
+        featureArt.addEventListener("animationend", () => featureArt.classList.remove("is-arriving"), { once: true });
+    }, { threshold: .4 }).observe(featureArt);
+}
+
 // Track whether the form has been physically submitted by the user
 window.submitted = false;
 
