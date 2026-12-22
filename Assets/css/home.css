@@ -707,8 +707,8 @@ html.intro .landing-sub, html.intro .landing-actions { animation: glitch-in .6s 
 .store-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 32px; padding: 0; list-style: none; }
 .store-tags li { padding: 4px 10px; color: var(--paper); background: rgba(255,255,255,.1); font-size: .875rem; }
 .about-me-heading { display: contents; }
-.about-me .about-photo { width: 100%; aspect-ratio: 4 / 5; margin: 0; border: 0; box-shadow: none; }
-.about-me { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); grid-template-rows: auto 1fr; align-items: start; gap: 28px 6vw; }
+.about-me .about-photo { width: 260px; margin: 0; }
+.about-me { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; gap: 28px 6vw; }
 .about-title { grid-column: 2; }
 .about-me .about-photo { grid-area: 1 / 1 / span 2; }
 .credentials { margin-bottom: 24px; }
@@ -732,7 +732,7 @@ html.intro .landing-sub, html.intro .landing-actions { animation: glitch-in .6s 
     .home-main > section:not(.landing-hero) { padding-top: 80px; padding-bottom: 80px; }
     .about-me { grid-template-columns: minmax(0, 1fr); }
     .about-title, .about-me .about-photo { grid-area: auto; }
-    .about-me .about-photo { max-width: 320px; }
+    .about-me .about-photo { width: 190px; }
     .feature-media, .feature-text, .contact-row { grid-template-columns: minmax(0, 1fr); }
     .contact-row { gap: 28px; }
     .feature-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -742,6 +742,9 @@ html.intro .landing-sub, html.intro .landing-actions { animation: glitch-in .6s 
     .section-wrap { padding-right: 22px; padding-left: 22px; }
     main > section:not(:first-child)::before { right: 22px; left: 22px; }
 }
+
+/* BIG PORTRAIT: when there is a sharp photo (at least 800 x 1000 pixels), remove the comment marks around the line below. */
+/* .about-me .about-photo { width: clamp(280px, 28vw, 400px); aspect-ratio: 4 / 5; } */
 
 /* Privacy policy: same header, title and footer as the games page; body text kept to a readable width */
 .policy-eyebrow { margin: 0 0 14px; color: var(--cyan); font-family: "Orbitron", sans-serif; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; }
